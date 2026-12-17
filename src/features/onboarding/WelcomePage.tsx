@@ -19,14 +19,12 @@ export function WelcomePage() {
   aria-hidden="true"
   className="mb-5 h-16 w-16 rounded-2xl object-cover shadow-lg"
 />
-
-        <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ih-text)]">
-          InternHub
-        </h1>
-        <p className="mt-2 max-w-xs text-sm leading-relaxed text-[var(--ih-text-secondary)]">
-          Your Complete Internship Companion. Track logbooks, attendance, tasks,
-          and reports in one organized workspace.
-        </p>
+      <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ih-text)]">
+        InternsHQ
+      </h1>
+      <p className="mt-2 max-w-xs text-sm leading-relaxed text-[var(--ih-text-secondary)]">
+        Your Industrial Experience, Organised.
+      </p>
 
         {/* Branded onboarding illustration */}
         <div className="my-8 flex w-full max-w-xs items-center justify-center">
