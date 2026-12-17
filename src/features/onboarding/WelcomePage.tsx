@@ -1,6 +1,5 @@
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link, Navigate } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/features/auth/AuthContext';
 
 export function WelcomePage() {
@@ -11,89 +10,72 @@ export function WelcomePage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-between bg-[var(--ih-bg)] px-6 py-10">
-      <div className="flex w-full max-w-md flex-1 flex-col items-center justify-center text-center">
-       <img
-  src="/icons/ihub_icon_512.png"
-  alt=""
-  aria-hidden="true"
-  className="mb-5 h-16 w-16 rounded-2xl object-cover shadow-lg"
+    <div className="relative isolate flex min-h-dvh flex-col items-center overflow-hidden bg-white px-6 py-8 text-center">
+      {/* Soft blue corner accents */}
+    
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-36 -top-40 -z-10 h-80 w-80 rounded-full border-[26px] border-[#dceaff] bg-[#a9ccff]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-44 -right-36 -z-10 h-80 w-80 rounded-full border-[26px] border-[#dceaff] bg-[#a9ccff]"
+      />
+
+      <header className="mt-16 flex items-center justify-center gap-3">
+        <img
+          src="/icons/ihub_icon_512.png"
+          alt=""
+          aria-hidden="true"
+          className="h-18 w-18 object-contain"
+        />
+        <span className="h-12 w-px bg-[#152c68]/30" />
+        <span className="text-2xl font-extrabold tracking-tight text-[#10285f]">
+          Interns<span className="text-[#0758e9]">HQ</span>
+        </span>
+      </header>
+
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center">
+        <h1 className="text-5xl font-extrabold leading-[1.08] tracking-tight text-[#10285f]">
+          Welcome to
+          <span className="mt-1 block text-[#0758e9]">InternsHQ</span>
+        </h1>
+
+        <p className="mt-6 text-xl font-semibold leading-snug text-[#405987]">
+          Your Industrial Experience,
+          <br />
+          Organised.
+        </p>
+
+        <div className="my-7 h-2 w-20 rounded-full bg-[#0758e9]" />
+
+        <p className="max-w-sm text-base leading-relaxed text-[#52678f]">
+          Track logbooks, attendance, tasks, and reports in one organized
+          workspace.
+        </p>
+        <img
+  src="/onboarding-illustration.png"
+  alt="A student reviewing a task list at a desk"
+  className="mt-6 h-56 w-full max-w-[340px] object-contain mix-blend-multiply"
 />
-      <h1 className="text-3xl font-extrabold tracking-tight text-[var(--ih-text)]">
-        InternsHQ
-      </h1>
-      <p className="mt-2 max-w-xs text-sm leading-relaxed text-[var(--ih-text-secondary)]">
-        Your Industrial Experience, Organised.
-      </p>
+      </main>
 
-        {/* Branded onboarding illustration */}
-        <div className="my-8 flex w-full max-w-xs items-center justify-center">
-          <div className="relative flex h-56 w-56 items-center justify-center rounded-full bg-[var(--ih-primary-soft)]">
-            <svg
-              viewBox="0 0 220 220"
-              className="h-52 w-52"
-              aria-hidden="true"
-            >
-              <rect
-                x="34"
-                y="42"
-                width="152"
-                height="108"
-                rx="16"
-                fill="#FFFFFF"
-                stroke="#DCE6FF"
-                strokeWidth="3"
-              />
-              <rect x="50" y="58" width="66" height="10" rx="5" fill="#163F9E" />
-              <rect x="50" y="76" width="118" height="8" rx="4" fill="#DCE6FF" />
-              <rect x="50" y="92" width="96" height="8" rx="4" fill="#DCE6FF" />
-              <rect x="50" y="112" width="54" height="22" rx="8" fill="#EEF3FF" />
-              <circle cx="152" cy="122" r="22" fill="#163F9E" />
-              <path
-                d="M143 122l6 6 12-12"
-                stroke="#FFFFFF"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              />
-              <rect x="58" y="158" width="104" height="18" rx="9" fill="#163F9E" />
-            </svg>
-          </div>
-        </div>
+      <footer className="mb-8 w-full max-w-md space-y-3">
+        <Link
+          to="/signup"
+          className="flex min-h-16 w-full items-center justify-center gap-3 rounded-full bg-[#0758e9] px-6 text-lg font-bold text-white shadow-md transition hover:bg-[#064aca] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#7eafff]"
+        >
+          Get Started
+          <ArrowRight className="h-5 w-5" aria-hidden="true" />
+        </Link>
 
-        <div className="mb-6 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-[var(--ih-text-secondary)]">
-          <span className="inline-flex items-center gap-1">
-            <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ih-primary)]" />
-            Offline-Ready
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ih-primary)]" />
-            PDF Reports
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <CheckCircle2 className="h-3.5 w-3.5 text-[var(--ih-primary)]" />
-            Gemini AI
-          </span>
-        </div>
-
-        <div className="w-full space-y-3">
-          <Link to="/signup" className="block">
-            <Button
-              fullWidth
-              size="lg"
-              rightIcon={<ArrowRight className="h-4 w-4" />}
-            >
-              Get Started
-            </Button>
-          </Link>
-          <Link to="/login" className="block">
-            <Button variant="outline" fullWidth size="lg">
-              Login
-            </Button>
-          </Link>
-        </div>
-      </div>
+        <Link
+          to="/login"
+          className="flex min-h-16 w-full items-center justify-center rounded-full border-2 border-[#0758e9] bg-white px-6 text-lg font-bold text-[#0758e9] transition hover:bg-[#f2f7ff] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#7eafff]"
+        >
+          Login
+        </Link>
+      </footer>
     </div>
   );
 }
