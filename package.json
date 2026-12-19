@@ -1,8 +1,8 @@
 {
-  "name": "internhub",
+  "name": "trak",
   "private": true,
   "version": "1.0.0",
-  "description": "InternHub — Your Complete Internship Companion PWA for SIWES and internship students",
+  "description": "TRAK — Your Complete Internship Companion PWA for SIWES and internship students",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -44,3 +44,5 @@
     "node": ">=20.19.0"
   }
 }
+
+

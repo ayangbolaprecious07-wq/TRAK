@@ -22,16 +22,16 @@ export function WelcomePage() {
 
       <header className="relative z-10 flex w-full justify-center pt-1">
         <img
-          src="/icons/ihub_icon_512.png"
-          alt="InternsHQ logo"
-          className="h-20 w-20 object-contain"
+          src="/icons/trak-mark.png"
+          alt="TRAK logo"
+          className="h-20 w-32 object-contain"
         />
       </header>
 
       <main className="relative z-10 mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col items-center justify-start pt-1">
         <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-[#10285f]">
           Welcome to
-          <span className="block text-[#0758e9]">InternsHQ</span>
+          <span className="block text-[#0758e9]">TRAK</span>
         </h1>
 
         <p className="mt-3 text-base font-semibold leading-snug text-[#405987]">
@@ -72,4 +72,7 @@ export function WelcomePage() {
     </div>
   );
 }
+
+
+
 

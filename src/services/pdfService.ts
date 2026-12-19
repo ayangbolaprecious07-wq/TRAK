@@ -33,7 +33,7 @@ export function exportReportToPdf(params: {
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(18);
-  doc.text('InternHub — Internship Report', margin, 38);
+  doc.text('TRAK — Internship Report', margin, 38);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
@@ -146,5 +146,7 @@ export function exportReportToPdf(params: {
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_|_$/g, '')
     .slice(0, 60);
-  doc.save(`${safeSlug || 'internhub_report'}.pdf`);
+  doc.save(`${safeSlug || 'trak_report'}.pdf`);
 }
+
+

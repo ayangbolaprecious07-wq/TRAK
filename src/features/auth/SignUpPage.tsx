@@ -13,7 +13,7 @@ import { useAuth } from './AuthContext';
 type SignUpValues = z.infer<typeof signUpSchema>;
 
 export function SignUpPage() {
-  const { user, signUp, signInWithGoogle, googleEnabled, isConfigured } =
+  const { user, signUp, isConfigured } =
     useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -61,23 +61,12 @@ export function SignUpPage() {
         );
         navigate('/login');
       } else {
-        showToast('Welcome to InternHub!', 'success');
+        showToast('Welcome to TRAK!', 'success');
         navigate('/dashboard');
       }
     } catch (err) {
       setFormError(
         err instanceof Error ? err.message : 'Unable to create account.'
-      );
-    }
-  };
-
-  const handleGoogleSignUp = async () => {
-    setFormError(null);
-    try {
-      await signInWithGoogle();
-    } catch (err) {
-      setFormError(
-        err instanceof Error ? err.message : 'Google Sign-In is unavailable.'
       );
     }
   };
@@ -96,16 +85,16 @@ export function SignUpPage() {
           </Link>
           <div className="flex items-center gap-2 text-sm font-semibold text-white/90">
             <img
-  src="/icons/ihub_icon_512.png"
+  src="/icons/trak-512.png"
   alt=""
   aria-hidden="true"
   className="h-7 w-7 rounded-lg object-cover"
 />
-            <span>InternHub</span>
+            <span>TRAK</span>
           </div>
           <h1 className="mt-3 text-2xl font-extrabold">Create Account</h1>
           <p className="mt-1 text-sm text-white/80">
-            Create your student account to start tracking your internship.
+            Create your account to organize your internship journey.
           </p>
         </div>
       </div>
@@ -177,33 +166,7 @@ export function SignUpPage() {
             </Button>
           </form>
 
-          <div className="my-5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-[var(--ih-border)]" />
-            <span className="text-xs font-medium text-[var(--ih-text-muted)]">
-              or
-            </span>
-            <div className="h-px flex-1 bg-[var(--ih-border)]" />
-          </div>
-
-          <Button
-            variant="outline"
-            fullWidth
-            onClick={handleGoogleSignUp}
-            title={
-              googleEnabled
-                ? 'Continue with Google'
-                : 'Requires Google OAuth configuration in Supabase'
-            }
-          >
-            Continue with Google
-          </Button>
-          {!googleEnabled && (
-            <p className="mt-2 text-center text-[11px] text-[var(--ih-text-muted)]">
-              Google OAuth is disabled until configured in Supabase Auth.
-            </p>
-          )}
-
-          <p className="mt-6 text-center text-xs text-[var(--ih-text-secondary)]">
+<p className="mt-6 text-center text-xs text-[var(--ih-text-secondary)]">
             Already have an account?{' '}
             <Link
               to="/login"
@@ -217,3 +180,6 @@ export function SignUpPage() {
     </div>
   );
 }
+
+
+

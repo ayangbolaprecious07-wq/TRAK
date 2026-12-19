@@ -33,7 +33,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `internhub_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `trak_backup_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Backup JSON downloaded.', 'success');

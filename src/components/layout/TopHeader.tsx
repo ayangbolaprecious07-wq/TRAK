@@ -40,7 +40,7 @@ export function TopHeader() {
     '/ai-assistant': 'Gemini AI Studio',
   };
 
-  const title = pageTitleMap[location.pathname] ?? 'InternHub';
+  const title = pageTitleMap[location.pathname] ?? 'TRAK';
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--ih-border)] bg-[var(--ih-surface)]/95 backdrop-blur">
@@ -52,12 +52,12 @@ export function TopHeader() {
               className="flex items-center gap-2.5 font-extrabold tracking-tight text-[var(--ih-primary)]"
             >
              <img
-  src="/icons/ihub_icon_512.png"
+  src="/icons/trak-512.png"
   alt=""
   aria-hidden="true"
   className="h-9 w-9 rounded-xl object-cover shadow-sm"
 />
-              <span className="text-lg text-[var(--ih-text)]">InternHub</span>
+              <span className="text-lg text-[var(--ih-text)]">TRAK</span>
             </Link>
           ) : (
             <div className="flex items-center gap-2">
@@ -108,3 +108,4 @@ export function TopHeader() {
     </header>
   );
 }
+

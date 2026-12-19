@@ -13,10 +13,10 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'prompt',
-     includeAssets: ['icons/internshq-home-192.png', 'icons/internshq-home-512.png'],
+     includeAssets: ['icons/trak-192.png', 'icons/trak-512.png'],
       manifest: {
-        name: 'InternHub — Your Complete Internship Companion',
-        short_name: 'InternHub',
+        name: 'TRAK — Your Complete Internship Companion',
+        short_name: 'TRAK',
         description:
           'Centralized offline-first PWA for SIWES and internship students to manage logbooks, attendance, tasks, supervisors, documents, and AI-assisted reports.',
         theme_color: '#163F9E',
@@ -28,13 +28,13 @@ export default defineConfig({
         categories: ['education', 'productivity'],
        icons: [
           {
-            src: '/icons/internshq-home-192.png',
+            src: '/icons/trak-192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any maskable',
           },
           {
-            src: '/icons/internshq-home-512.png',
+            src: '/icons/trak-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable',
@@ -76,3 +76,5 @@ export default defineConfig({
     include: ['src/tests/**/*.test.ts'],
   },
 });
+
+

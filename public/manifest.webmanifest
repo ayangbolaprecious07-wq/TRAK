@@ -1,6 +1,6 @@
 {
-  "name": "InternHub — Your Complete Internship Companion",
-  "short_name": "InternHub",
+  "name": "TRAK — Your Complete Internship Companion",
+  "short_name": "TRAK",
   "description": "Centralized offline-first PWA for SIWES and internship students.",
   "start_url": "/",
   "scope": "/",
@@ -10,16 +10,18 @@
   "background_color": "#F5F7FC",
   "icons": [
     {
-      "src": "/icons/icon-192.svg",
+      "src": "/icons/trak-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icons/icon-512.svg",
+      "src": "/icons/trak-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
 }
+
+

@@ -14,7 +14,7 @@ type LoginFormInput = z.input<typeof loginSchema>;
 type LoginValues = z.output<typeof loginSchema>;
 
 export function LoginPage() {
-  const { user, signIn, signInWithGoogle, googleEnabled, isConfigured } =
+  const { user, signIn, isConfigured } =
     useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -62,17 +62,6 @@ export function LoginPage() {
     }
   };
 
-  const handleGoogleLogin = async () => {
-    setFormError(null);
-    try {
-      await signInWithGoogle();
-    } catch (err) {
-      setFormError(
-        err instanceof Error ? err.message : 'Google Sign-In is unavailable.'
-      );
-    }
-  };
-
   return (
     <div className="min-h-dvh bg-[var(--ih-bg)]">
       <div className="bg-[var(--ih-primary)] px-6 pb-12 pt-8 text-white">
@@ -86,12 +75,12 @@ export function LoginPage() {
           </Link>
           <div className="flex items-center gap-2 text-sm font-semibold text-white/90">
             <img
-  src="/icons/ihub_icon_512.png"
+  src="/icons/trak-512.png"
   alt=""
   aria-hidden="true"
   className="h-7 w-7 rounded-lg object-cover"
 />
-            <span>InternHub</span>
+            <span>TRAK</span>
           </div>
           <h1 className="mt-3 text-2xl font-extrabold">Welcome Back</h1>
           <p className="mt-1 text-sm text-white/80">Sign in to continue.</p>
@@ -165,24 +154,7 @@ export function LoginPage() {
             </Button>
           </form>
 
-          <div className="my-5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-[var(--ih-border)]" />
-            <span className="text-xs font-medium text-[var(--ih-text-muted)]">
-              or
-            </span>
-            <div className="h-px flex-1 bg-[var(--ih-border)]" />
-          </div>
-
-          <Button variant="outline" fullWidth onClick={handleGoogleLogin}>
-            Continue with Google
-          </Button>
-          {!googleEnabled && (
-            <p className="mt-2 text-center text-[11px] text-[var(--ih-text-muted)]">
-              Google OAuth is disabled until configured in Supabase Auth.
-            </p>
-          )}
-
-          <p className="mt-6 text-center text-xs text-[var(--ih-text-secondary)]">
+<p className="mt-6 text-center text-xs text-[var(--ih-text-secondary)]">
             Don&apos;t have an account?{' '}
             <Link
               to="/signup"
@@ -196,3 +168,5 @@ export function LoginPage() {
     </div>
   );
 }
+
+

@@ -12,7 +12,7 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
       <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-[var(--ih-bg)]">
         <Loader2 className="h-8 w-8 animate-spin text-[var(--ih-primary)]" />
         <p className="text-sm font-medium text-[var(--ih-text-secondary)]">
-          Loading InternHub...
+          Loading TRAK...
         </p>
       </div>
     );
@@ -24,3 +24,4 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
 
   return <>{children}</>;
 }
+

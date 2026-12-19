@@ -57,7 +57,7 @@ export function ResetPasswordPage() {
           Set New Password
         </h1>
         <p className="mt-1 text-sm text-[var(--ih-text-secondary)]">
-          Choose a strong new password for your InternHub account.
+          Choose a strong new password for your TRAK account.
         </p>
 
         {errorMsg && (
@@ -103,3 +103,4 @@ export function ResetPasswordPage() {
     </div>
   );
 }
+

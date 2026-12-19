@@ -1,8 +1,8 @@
 import { db } from '@/lib/dexie';
-import type { InternHubBackupBundle } from '@/types/app';
+import type { TRAKBackupBundle } from '@/types/app';
 import { processSyncQueue, enqueueSyncOperation } from './syncService';
 
-export async function exportUserBackup(userId: string): Promise<InternHubBackupBundle> {
+export async function exportUserBackup(userId: string): Promise<TRAKBackupBundle> {
   const [
     profile,
     internshipInformation,
@@ -48,15 +48,15 @@ export async function restoreUserBackup(
   activeUserId: string,
   rawJson: string
 ): Promise<{ restoredCount: number }> {
-  let parsed: InternHubBackupBundle;
+  let parsed: TRAKBackupBundle;
   try {
-    parsed = JSON.parse(rawJson) as InternHubBackupBundle;
+    parsed = JSON.parse(rawJson) as TRAKBackupBundle;
   } catch {
     throw new Error('Invalid JSON backup file.');
   }
 
   if (!parsed || parsed.schemaVersion !== 1 || !Array.isArray(parsed.logbookEntries)) {
-    throw new Error('Unrecognized InternHub backup format.');
+    throw new Error('Unrecognized TRAK backup format.');
   }
 
   let restoredCount = 0;

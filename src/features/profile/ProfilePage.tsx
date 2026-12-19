@@ -11,6 +11,7 @@ import {
   LogOut,
   Moon,
   Sun,
+  Trash2,
   User as UserIcon,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -59,6 +60,7 @@ export function ProfilePage() {
   const [backupOpen, setBackupOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
+  const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
 
   const {
     register,
@@ -260,6 +262,16 @@ export function ProfilePage() {
             <span className="text-sm font-bold">Logout</span>
           </div>
         </button>
+        <button
+          type="button"
+          onClick={() => setDeleteConfirmOpen(true)}
+          className="flex w-full items-center px-4 py-3.5 text-left text-[var(--ih-danger)] hover:bg-[var(--ih-danger-soft)]/40"
+        >
+          <div className="flex items-center gap-3">
+            <Trash2 className="h-5 w-5" aria-hidden="true" />
+            <span className="text-sm font-bold">Delete Account</span>
+          </div>
+        </button>
       </Card>
 
       {/* Edit Profile Modal */}
@@ -332,9 +344,20 @@ export function ProfilePage() {
       </Modal>
 
       <ConfirmDialog
+        open={deleteConfirmOpen}
+        title="Delete Account"
+        description="Deleting your account will permanently remove your profile and internship data. This cannot be undone."
+        confirmLabel="Delete Account"
+        onClose={() => setDeleteConfirmOpen(false)}
+        onConfirm={() => {
+          setDeleteConfirmOpen(false);
+          showToast('Account deletion is not available yet.', 'info');
+        }}
+      />
+      <ConfirmDialog
         open={logoutConfirmOpen}
         title="Sign Out"
-        description="Sign out of InternHub on this device? Locally queued changes should be synced before logging out."
+        description="Sign out of TRAK on this device? Locally queued changes should be synced before logging out."
         confirmLabel="Logout"
         onClose={() => setLogoutConfirmOpen(false)}
         onConfirm={async () => {
@@ -346,3 +369,5 @@ export function ProfilePage() {
     </div>
   );
 }
+
+

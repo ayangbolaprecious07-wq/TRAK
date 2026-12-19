@@ -30,7 +30,7 @@ function sendBrowserAlert(title: string, body: string): void {
   try {
     new Notification(title, {
       body,
-      icon: '/icons/icon-192.svg',
+      icon: '/icons/trak-192.png',
       tag: `internhub-${title}`,
     });
   } catch {

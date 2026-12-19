@@ -17,7 +17,7 @@ import type {
   SyncQueueItem,
 } from '@/types/app';
 
-export class InternHubDatabase extends Dexie {
+export class TRAKDatabase extends Dexie {
   profiles!: Table<ProfileRecord, string>;
   internship_information!: Table<InternshipInformationRecord, string>;
   supervisors!: Table<SupervisorRecord, string>;
@@ -52,7 +52,7 @@ export class InternHubDatabase extends Dexie {
   }
 }
 
-export const db = new InternHubDatabase();
+export const db = new TRAKDatabase();
 
 /**
  * Removes all records belonging to other accounts when switching users,

@@ -1,6 +1,6 @@
-# InternHub — Your Complete Internship Companion
+# TRAK — Your Complete Internship Companion
 
-InternHub is a production-oriented, offline-first Progressive Web Application (PWA) for SIWES and internship students, built with React, TypeScript, Tailwind CSS v4, Vite, Supabase, Dexie.js, Workbox, jsPDF, and Google Gemini AI.
+TRAK is a production-oriented, offline-first Progressive Web Application (PWA) for SIWES and internship students, built with React, TypeScript, Tailwind CSS v4, Vite, Supabase, Dexie.js, Workbox, jsPDF, and Google Gemini AI.
 
 ---
 
@@ -38,7 +38,9 @@ All student-owned tables reference `auth.users(id) ON DELETE CASCADE`:
 3. **A Supabase Project** and a **Google Gemini API Key**.
 
 ```bash
-git clone <your-repo-url> internhub
-cd internhub
+git clone <your-repo-url> trak
+cd trak
 npm install
 cp .env.example .env
+
+

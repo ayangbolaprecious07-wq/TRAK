@@ -214,7 +214,7 @@ export function calculateAttendanceStats(
 }
 
 /**
- * Generates a Monday-first monthly calendar grid matching the InternHub UI specification.
+ * Generates a Monday-first monthly calendar grid matching the TRAK UI specification.
  */
 export function getMonthCalendarCells(
   year: number,

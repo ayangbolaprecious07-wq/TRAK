@@ -92,7 +92,7 @@ export interface GeminiResponsePayload {
   disclaimer: string;
 }
 
-export interface InternHubBackupBundle {
+export interface TRAKBackupBundle {
   schemaVersion: 1;
   exportedAt: string;
   userId: string;
