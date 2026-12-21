@@ -79,7 +79,7 @@ export function LogbookEntryModal({ open, onClose, internshipStartDate, defaultD
         </div>
         <div className="sticky bottom-0 flex items-center justify-end gap-3 border-t border-[var(--ih-border)] bg-[var(--ih-surface)] py-3">
           <Button variant="outline" onClick={onClose}>Cancel</Button>
-          <button type="submit" disabled={isSubmitting} aria-label={editingEntry ? 'Save changes' : 'Save entry'} title={editingEntry ? 'Save changes' : 'Save entry'} className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0758e9] text-white shadow-md hover:bg-[#064aca] disabled:opacity-60">
+          <button type="submit" disabled={isSubmitting} aria-label={editingEntry ? 'Save changes' : 'Save entry'} title={editingEntry ? 'Save changes' : 'Save entry'} className="flex h-12 w-12 items-center justify-center rounded-full bg-[#163F9E] text-white shadow-md hover:bg-[#113280] disabled:opacity-60">
             {isSubmitting ? <LoaderCircle className="h-6 w-6 animate-spin motion-reduce:animate-none" /> : <Check className="h-6 w-6" strokeWidth={3} />}
           </button>
         </div>
@@ -92,3 +92,4 @@ export function LogbookEntryModal({ open, onClose, internshipStartDate, defaultD
     }} />
   </>;
 }
+

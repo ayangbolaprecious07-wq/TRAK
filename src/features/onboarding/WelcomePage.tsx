@@ -31,7 +31,7 @@ export function WelcomePage() {
       <main className="relative z-10 mx-auto flex min-h-0 w-full max-w-md flex-col items-center justify-start pt-1">
         <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-[#10285f]">
           Welcome to
-          <span className="block text-[#0758e9]">TRAK</span>
+          <span className="block text-[#163F9E]">TRAK</span>
         </h1>
 
         <p className="mt-3 text-base font-semibold leading-snug text-[#405987]">
@@ -40,7 +40,7 @@ export function WelcomePage() {
           Organised.
         </p>
 
-        <div className="my-4 h-1.5 w-16 rounded-full bg-[#0758e9]" />
+        <div className="my-4 h-1.5 w-16 rounded-full bg-[#163F9E]" />
 
         <p className="max-w-sm text-sm leading-relaxed text-[#52678f]">
           Track logbooks, attendance, tasks, and reports in one organized workspace.
@@ -56,7 +56,7 @@ export function WelcomePage() {
       <footer className="relative z-10 mb-2 mt-3 w-full max-w-md space-y-2">
         <Link
           to="/signup"
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0758e9] px-5 text-base font-bold text-white shadow-md transition hover:bg-[#064aca] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#7eafff]"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#163F9E] px-5 text-base font-bold text-white shadow-md transition hover:bg-[#113280] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#849edb]"
         >
           Get Started
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -64,7 +64,7 @@ export function WelcomePage() {
 
         <Link
           to="/login"
-          className="flex min-h-12 w-full items-center justify-center rounded-full border-2 border-[#0758e9] bg-white/90 px-5 text-base font-bold text-[#0758e9] transition hover:bg-[#f2f7ff] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#7eafff]"
+          className="flex min-h-12 w-full items-center justify-center rounded-full border-2 border-[#163F9E] bg-white/90 px-5 text-base font-bold text-[#163F9E] transition hover:bg-[#f2f7ff] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#849edb]"
         >
           Login
         </Link>
@@ -72,6 +72,7 @@ export function WelcomePage() {
     </div>
   );
 }
+
 
 
 
