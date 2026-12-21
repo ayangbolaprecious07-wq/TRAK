@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Sparkles } from 'lucide-react';
+import { Check, LoaderCircle, Sparkles } from 'lucide-react';
 import type { z } from 'zod';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea } from '@/components/ui/Input';
@@ -23,174 +23,72 @@ interface LogbookEntryModalProps {
   editingEntry: LogbookEntryRecord | null;
 }
 
-export function LogbookEntryModal({
-  open,
-  onClose,
-  internshipStartDate,
-  defaultDate,
-  editingEntry,
-}: LogbookEntryModalProps) {
+export function LogbookEntryModal({ open, onClose, internshipStartDate, defaultDate, editingEntry }: LogbookEntryModalProps) {
   const { user } = useAuth();
   const { showToast } = useToast();
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [aiAssisted, setAiAssisted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    watch,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useForm<LogbookFormValues>({
+  const { register, handleSubmit, reset, watch, setValue, formState: { errors, isSubmitting } } = useForm<LogbookFormValues>({
     resolver: zodResolver(logbookEntrySchema),
-    defaultValues: {
-      entry_date: defaultDate,
-      title: '',
-      description: '',
-      hours_spent: undefined,
-    },
+    defaultValues: { entry_date: defaultDate, title: '', description: '' },
   });
 
   useEffect(() => {
     if (!open) return;
     setSubmitError(null);
-    if (editingEntry) {
-      reset({
-        entry_date: editingEntry.entry_date,
-        title: editingEntry.title,
-        description: editingEntry.description,
-        hours_spent: editingEntry.hours_spent ?? undefined,
-      });
-      setAiAssisted(editingEntry.ai_assisted);
-    } else {
-      reset({
-        entry_date: defaultDate,
-        title: '',
-        description: '',
-        hours_spent: undefined,
-      });
-      setAiAssisted(false);
-    }
+    reset(editingEntry
+      ? { entry_date: editingEntry.entry_date, title: editingEntry.title, description: editingEntry.description }
+      : { entry_date: defaultDate, title: '', description: '' });
+    setAiAssisted(editingEntry?.ai_assisted ?? false);
   }, [open, editingEntry, defaultDate, reset]);
-
-  const descriptionValue = watch('description') ?? '';
 
   const onSubmit = async (values: LogbookFormValues) => {
     if (!user) return;
     setSubmitError(null);
-
     try {
       await saveLogbookEntry(user.id, internshipStartDate, {
         id: editingEntry?.id,
         entry_date: values.entry_date,
         title: values.title,
         description: values.description,
-        hours_spent:
-          typeof values.hours_spent === 'number' && !Number.isNaN(values.hours_spent)
-            ? values.hours_spent
-            : null,
+        hours_spent: editingEntry?.hours_spent ?? null,
         ai_assisted: aiAssisted,
       });
-      showToast(
-        editingEntry ? 'Logbook entry updated.' : 'Logbook entry saved.',
-        'success'
-      );
+      showToast(editingEntry ? 'Logbook entry updated.' : 'Logbook entry saved.', 'success');
       onClose();
     } catch (err) {
-      setSubmitError(
-        err instanceof Error ? err.message : 'Unable to save logbook entry.'
-      );
+      setSubmitError(err instanceof Error ? err.message : 'Unable to save logbook entry.');
     }
   };
 
-  return (
-    <>
-      <Modal
-        open={open}
-        onClose={onClose}
-        title={editingEntry ? 'Edit Logbook Entry' : 'New Logbook Entry'}
-        subtitle="Record your activities for a Monday–Friday working day."
-      >
-        {submitError && (
-          <div
-            role="alert"
-            className="mb-3 rounded-2xl border border-rose-500/30 bg-[var(--ih-danger-soft)] px-3.5 py-2.5 text-xs font-medium text-[var(--ih-danger)]"
-          >
-            {submitError}
+  return <>
+    <Modal open={open} onClose={onClose} title={editingEntry ? 'Edit Logbook Entry' : 'New Logbook Entry'} subtitle="Record your activities for a Monday–Friday working day.">
+      {submitError && <p role="alert" className="mb-3 text-sm text-[var(--ih-danger)]">{submitError}</p>}
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <Input label="Working Date" type="date" error={errors.entry_date?.message} {...register('entry_date')} />
+        <Input label="Activity Title" error={errors.title?.message} {...register('title')} />
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-[var(--ih-text-secondary)]">Activity Description</span>
+            <button type="button" onClick={() => setAiModalOpen(true)} className="inline-flex items-center gap-1 rounded-xl bg-[var(--ih-primary-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--ih-primary)]">
+              <Sparkles className="h-3.5 w-3.5" /> Improve with Gemini AI
+            </button>
           </div>
-        )}
-
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Input
-              label="Working Date"
-              type="date"
-              error={errors.entry_date?.message}
-              {...register('entry_date')}
-            />
-            <Input
-              label="Hours Spent (optional)"
-              type="number"
-              step="0.5"
-              min="0.5"
-              max="24"
-              error={errors.hours_spent?.message}
-              {...register('hours_spent')}
-            />
-          </div>
-
-          <Input
-            label="Activity Title"
-            error={errors.title?.message}
-            {...register('title')}
-          />
-
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[var(--ih-text-secondary)]">
-                Activity Description
-              </span>
-              <button
-                type="button"
-                onClick={() => setAiModalOpen(true)}
-                className="inline-flex items-center gap-1 rounded-xl bg-[var(--ih-primary-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--ih-primary)] hover:bg-[var(--ih-primary-tint)]"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                Improve with Gemini AI
-              </button>
-            </div>
-            <Textarea
-              label=""
-              rows={5}
-              hint="Describe the actual tasks you performed. You manage and edit entries independently."
-              error={errors.description?.message}
-              {...register('description')}
-            />
-          </div>
-
-          <div className="flex items-center justify-end gap-2.5 pt-2">
-            <Button variant="outline" onClick={onClose}>
-              Cancel
-            </Button>
-            <Button type="submit" loading={isSubmitting}>
-              {editingEntry ? 'Save Changes' : 'Save Entry'}
-            </Button>
-          </div>
-        </form>
-      </Modal>
-
-      <LogbookAiModal
-        open={aiModalOpen}
-        onClose={() => setAiModalOpen(false)}
-        initialText={descriptionValue}
-        onApply={(improved) => {
-          setValue('description', improved, { shouldValidate: true });
-          setAiAssisted(true);
-          setAiModalOpen(false);
-        }}
-      />
-    </>
-  );
+          <Textarea label="" rows={5} hint="Describe the tasks you performed." error={errors.description?.message} {...register('description')} />
+        </div>
+        <div className="sticky bottom-0 flex items-center justify-end gap-3 border-t border-[var(--ih-border)] bg-[var(--ih-surface)] py-3">
+          <Button variant="outline" onClick={onClose}>Cancel</Button>
+          <button type="submit" disabled={isSubmitting} aria-label={editingEntry ? 'Save changes' : 'Save entry'} title={editingEntry ? 'Save changes' : 'Save entry'} className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0758e9] text-white shadow-md hover:bg-[#064aca] disabled:opacity-60">
+            {isSubmitting ? <LoaderCircle className="h-6 w-6 animate-spin motion-reduce:animate-none" /> : <Check className="h-6 w-6" strokeWidth={3} />}
+          </button>
+        </div>
+      </form>
+    </Modal>
+    <LogbookAiModal open={aiModalOpen} onClose={() => setAiModalOpen(false)} initialText={watch('description') ?? ''} onApply={(improved) => {
+      setValue('description', improved, { shouldValidate: true });
+      setAiAssisted(true);
+      setAiModalOpen(false);
+    }} />
+  </>;
 }

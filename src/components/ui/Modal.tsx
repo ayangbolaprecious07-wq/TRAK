@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { createPortal } from 'react-dom';
 
 interface ModalProps {
   open: boolean;
@@ -35,7 +36,7 @@ export function Modal({
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       role="dialog"
@@ -69,6 +70,8 @@ export function Modal({
 
         <div className="overflow-y-auto px-5 py-4 pb-safe">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
+

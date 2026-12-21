@@ -15,23 +15,23 @@ export function BottomNav() {
   );
 
   return (
-    <nav aria-label="Primary navigation" className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[var(--ih-border)] bg-[var(--ih-surface)]/95 pb-safe backdrop-blur">
-      <div className="relative mx-auto grid max-w-4xl grid-cols-4 pt-2">
+    <nav aria-label="Primary navigation" className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[var(--ih-border)] bg-[var(--ih-surface)]/95 pb-[max(2px,env(safe-area-inset-bottom))] backdrop-blur">
+      <div className="relative mx-auto grid max-w-4xl grid-cols-4 pt-1">
         {activeIndex >= 0 && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-[-8px] h-12 w-12 -translate-x-1/2 rounded-full border-4 border-[var(--ih-surface)] bg-[var(--ih-primary)] shadow-md transition-[left] duration-300 ease-out motion-reduce:transition-none"
+            className="pointer-events-none absolute top-[-6px] h-10 w-10 -translate-x-1/2 rounded-full border-2 border-[var(--ih-surface)] bg-[var(--ih-primary)] shadow-md transition-[left] duration-300 ease-out motion-reduce:transition-none"
             style={{ left: `${((activeIndex + 0.5) / NAV_ITEMS.length) * 100}%` }}
           />
         )}
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
           <NavLink key={to} to={to} viewTransition className={({ isActive }) =>
-            `relative z-10 flex min-h-[56px] flex-col items-center justify-start gap-1 pb-1 text-[11px] font-semibold transition-colors duration-200 ${isActive ? 'text-[var(--ih-primary)]' : 'text-[var(--ih-text-muted)] hover:text-[var(--ih-text-secondary)]'}`
+            `relative z-10 flex min-h-[44px] flex-col items-center justify-start gap-0 pb-0.5 text-[10px] font-semibold transition-colors duration-200 ${isActive ? 'text-[var(--ih-primary)]' : 'text-[var(--ih-text-muted)] hover:text-[var(--ih-text-secondary)]'}`
           }>
             {({ isActive }) => (
               <>
-                <span className={`flex h-8 w-12 items-center justify-center transition-transform duration-300 motion-reduce:transition-none ${isActive ? '-translate-y-2 text-white' : ''}`}>
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+                <span className={`flex h-7 w-10 items-center justify-center transition-transform duration-300 motion-reduce:transition-none ${isActive ? '-translate-y-1 text-white' : ''}`}>
+                  <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
                 </span>
                 <span>{label}</span>
               </>
@@ -61,7 +61,7 @@ export function DesktopSidebar() {
       <nav className="space-y-1" aria-label="Workspace">
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
           <NavLink key={to} to={to} viewTransition className={({ isActive }) => 'trak-sidebar-link' + (isActive ? ' is-active' : '')}>
-            <Icon className="h-5 w-5" aria-hidden="true" />{label}
+            <Icon className="h-[18px] w-[18px]" aria-hidden="true" />{label}
           </NavLink>
         ))}
       </nav>
@@ -69,7 +69,7 @@ export function DesktopSidebar() {
       <nav className="space-y-1" aria-label="Explore">
         {secondary.map(({ to, label, icon: Icon }) => (
           <NavLink key={to} to={to} viewTransition className={({ isActive }) => 'trak-sidebar-link' + (isActive ? ' is-active' : '')}>
-            <Icon className="h-5 w-5" aria-hidden="true" />{label}
+            <Icon className="h-[18px] w-[18px]" aria-hidden="true" />{label}
           </NavLink>
         ))}
       </nav>

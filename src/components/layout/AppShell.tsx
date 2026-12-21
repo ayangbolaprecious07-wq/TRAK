@@ -18,7 +18,7 @@ export function AppShell() {
       <div className="trak-workspace">
       <TopHeader />
 
-      <main className="mx-auto max-w-4xl px-4 pb-24 pt-4 sm:px-6">
+      <main className="mx-auto max-w-4xl px-4 pb-16 pt-4 lg:pb-8 sm:px-6">
         <OfflineBanner
           status={status}
           pendingCount={pendingCount}
@@ -33,3 +33,4 @@ export function AppShell() {
     </div>
   );
 }
+
