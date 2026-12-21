@@ -13,7 +13,7 @@ import { LogbookEntryModal } from './LogbookEntryModal';
 export function LogbookPage() {
   const { user } = useAuth();
   const { showToast } = useToast();
-  const internship = useLiveQuery(() => user ? db.internship_information.where('user_id').equals(user.id).first() : Promise.resolve(undefined), [user?.id]);
+  const internship = useLiveQuery(async () => user ? (await db.internship_information.where('user_id').equals(user.id).first()) ?? null : null, [user?.id], null);
   const entries = useLiveQuery(async () => user ? (await db.logbook_entries.where('user_id').equals(user.id).toArray()).sort((a,b) => a.entry_date.localeCompare(b.entry_date)) : [], [user?.id], []);
   const progress = calculateInternshipProgress(internship ?? null);
   const [mode, setMode] = useState<'weekly' | 'monthly'>('weekly');
@@ -106,4 +106,5 @@ export function LogbookPage() {
     </div>
   );
 }
+
 
