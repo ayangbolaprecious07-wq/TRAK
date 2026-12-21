@@ -110,8 +110,8 @@ export async function evaluateAppNotifications(params: {
     if (!markedToday) {
       await notifyOnce(
         `attendance-reminder:${today}`,
-        'Daily Attendance Reminder',
-        'Remember to mark your internship attendance for today.',
+        'Daily Logbook Reminder',
+        'Add your daily logbook entry to mark attendance for today.',
         'attendance'
       );
     }
@@ -137,3 +137,5 @@ export async function evaluateAppNotifications(params: {
     }
   }
 }
+
+

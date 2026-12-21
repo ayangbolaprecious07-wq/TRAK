@@ -10,7 +10,7 @@ export function WelcomePage() {
   }
 
   return (
-    <div className="relative isolate flex min-h-dvh flex-col items-center overflow-hidden bg-[#fcfdff] px-5 py-3 text-center">
+    <div className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[#fcfdff] px-5 py-3 text-center">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-36 -top-40 z-0 h-80 w-80 rounded-full border-[26px] border-[#dceaff]/70 bg-[#a9ccff]/60 blur-sm"
@@ -24,11 +24,11 @@ export function WelcomePage() {
         <img
           src="/icons/trak-mark.png"
           alt="TRAK logo"
-          className="h-20 w-32 object-contain"
+          className="h-16 w-28 object-contain"
         />
       </header>
 
-      <main className="relative z-10 mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col items-center justify-start pt-1">
+      <main className="relative z-10 mx-auto flex min-h-0 w-full max-w-md flex-col items-center justify-start pt-1">
         <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-[#10285f]">
           Welcome to
           <span className="block text-[#0758e9]">TRAK</span>
@@ -53,7 +53,7 @@ export function WelcomePage() {
         />
       </main>
 
-      <footer className="relative z-10 mb-2 w-full max-w-md space-y-2">
+      <footer className="relative z-10 mb-2 mt-3 w-full max-w-md space-y-2">
         <Link
           to="/signup"
           className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0758e9] px-5 text-base font-bold text-white shadow-md transition hover:bg-[#064aca] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#7eafff]"
@@ -72,6 +72,7 @@ export function WelcomePage() {
     </div>
   );
 }
+
 
 
 

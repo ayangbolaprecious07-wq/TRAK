@@ -160,7 +160,19 @@ export async function saveLogbookEntry(
     version: baseVersion + 1,
   };
 
-  return saveAndQueue('logbook_entries', record, baseVersion);
+  const saved = await saveAndQueue('logbook_entries', record, baseVersion);
+  const attendance = await db.attendance_records
+    .where('[user_id+attendance_date]')
+    .equals([userId, input.entry_date])
+    .first();
+  if (!attendance || attendance.status !== 'present') {
+    await saveAttendanceRecord(userId, {
+      attendance_date: input.entry_date,
+      status: 'present',
+      notes: attendance?.notes ?? null,
+    });
+  }
+  return saved;
 }
 
 export async function deleteLogbookEntry(

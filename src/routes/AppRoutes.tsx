@@ -1,7 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { AiAssistantPage } from '@/features/ai-assistant/AiAssistantPage';
-import { AttendancePage } from '@/features/attendance/AttendancePage';
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute';
@@ -39,7 +38,7 @@ export function AppRoutes() {
       >
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/logbook" element={<LogbookPage />} />
-        <Route path="/attendance" element={<AttendancePage />} />
+        <Route path="/attendance" element={<Navigate to="/logbook" replace />} />
         <Route path="/tasks" element={<TasksPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/more" element={<MoreMenuPage />} />

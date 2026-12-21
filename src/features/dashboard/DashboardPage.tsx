@@ -23,7 +23,6 @@ import { db } from '@/lib/dexie';
 import { toggleTaskCompleted } from '@/services/dataService';
 import { evaluateAppNotifications } from '@/services/notificationService';
 import {
-  calculateAttendanceStats,
   calculateInternshipProgress,
   formatDisplayDate,
   getGreetingForHour,
@@ -96,9 +95,13 @@ export function DashboardPage() {
     });
   }, [user, tasks, attendanceRecords, internship, preferences]);
 
-  const today = toLocalDateString();
-  const progress = calculateInternshipProgress(internship);
-  const attendanceStats = calculateAttendanceStats(attendanceRecords);
+  const [today, setToday] = useState(toLocalDateString);
+  useEffect(() => {
+    const timer = window.setInterval(() => setToday(toLocalDateString()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const progress = calculateInternshipProgress(internship, new Date(`${today}T12:00:00`));
+  const attendedDays = attendanceRecords.filter(record => record.status === 'present').length;
   const pendingTasksCount = tasks.filter((t) => !t.completed).length;
   const readyReportsCount = reports.filter((r) => r.status === 'ready').length;
 
@@ -162,7 +165,7 @@ export function DashboardPage() {
 
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-white/90">
               <span>
-                {progress.daysCompleted} days completed • {progress.daysRemaining}{' '}
+                {progress.daysCompleted} working days elapsed • {progress.daysRemaining}{' '}
                 days remaining
               </span>
               <span className="inline-flex items-center gap-1 font-medium">
@@ -217,7 +220,7 @@ export function DashboardPage() {
           </Card>
         </Link>
 
-        <Link to="/attendance" className="block">
+        <Link to="/logbook" className="block">
           <Card className="h-full transition-transform hover:-translate-y-0.5">
             <div className="flex items-center gap-2 text-[var(--ih-primary)]">
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--ih-primary-soft)]">
@@ -228,8 +231,8 @@ export function DashboardPage() {
               </span>
             </div>
             <p className="mt-3 text-xs font-medium text-[var(--ih-text-secondary)]">
-              {attendanceStats.total > 0
-                ? `${attendanceStats.rate}% (${attendanceStats.total} days)`
+              {attendedDays > 0
+                ? `${attendedDays} days`
                 : 'No records yet'}
             </p>
           </Card>
@@ -427,3 +430,5 @@ export function DashboardPage() {
     </div>
   );
 }
+
+

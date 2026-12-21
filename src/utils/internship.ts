@@ -103,39 +103,26 @@ export function calculateInternshipProgress(
     };
   }
 
-  const msPerDay = 86_400_000;
-  const totalDays = Math.floor((end.getTime() - start.getTime()) / msPerDay) + 1;
-  const todayMidnight = new Date(
-    referenceDate.getFullYear(),
-    referenceDate.getMonth(),
-    referenceDate.getDate()
-  );
-
+  // Count completed working days before today. Calendar dates avoid DST shifts.
+  const dayNumber = (date: Date) =>
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000;
+  const first = dayNumber(start);
+  const last = dayNumber(end);
+  const today = dayNumber(referenceDate);
+  let totalDays = 0;
   let daysCompleted = 0;
-  if (todayMidnight >= start) {
-    daysCompleted = Math.min(
-      totalDays,
-      Math.floor((todayMidnight.getTime() - start.getTime()) / msPerDay) + 1
-    );
+  for (let day = first; day <= last; day++) {
+    const weekday = new Date(day * 86_400_000).getUTCDay();
+    if (weekday === 0 || weekday === 6) continue;
+    totalDays++;
+    if (day < today) daysCompleted++;
   }
-
-  const daysRemaining = Math.max(0, totalDays - daysCompleted);
-  const percentage = totalDays > 0 ? Math.round((daysCompleted / totalDays) * 100) : 0;
-  const totalWeeks = Math.max(1, Math.ceil(totalDays / 7));
-  const currentWeek =
-    daysCompleted > 0
-      ? Math.min(totalWeeks, Math.ceil(daysCompleted / 7))
-      : 1;
-
-  return {
-    hasValidDates: true,
-    totalDays,
-    daysCompleted,
-    daysRemaining,
-    percentage,
-    totalWeeks,
-    currentWeek,
-  };
+  const daysRemaining = totalDays - daysCompleted;
+  const percentage = totalDays ? Math.round(daysCompleted / totalDays * 100) : 0;
+  const mondayOffset = (start.getDay() + 6) % 7;
+  const totalWeeks = Math.max(1, Math.ceil((last - first + 1 + mondayOffset) / 7));
+  const currentWeek = Math.min(totalWeeks, Math.max(1, Math.floor((today - first + mondayOffset) / 7) + 1));
+  return { hasValidDates: true, totalDays, daysCompleted, daysRemaining, percentage, totalWeeks, currentWeek };
 }
 
 /**
@@ -263,3 +250,4 @@ export function formatMonthLabel(monthKey: string): string {
     year: 'numeric',
   });
 }
+

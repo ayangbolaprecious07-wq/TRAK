@@ -115,3 +115,98 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+/* Keep navigation visible while page content changes. */
+.page-content {
+  view-transition-name: page-content;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(page-content) {
+  animation: page-out 120ms ease-in both;
+}
+::view-transition-new(page-content) {
+  animation: page-in 190ms ease-out both;
+}
+@keyframes page-out {
+  to { opacity: 0; }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@supports not (view-transition-name: page-content) {
+  .page-content { animation: page-in 190ms ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-content,
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) { animation: none; }
+}
+
+/* Desktop workspace */
+@media (min-width: 1024px) {
+  .trak-shell { min-height: 100dvh; }
+  .trak-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 16rem;
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+    overflow-y: auto;
+    border-right: 1px solid var(--ih-border);
+    background: var(--ih-surface);
+    z-index: 45;
+  }
+  .trak-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 0 .5rem 1.75rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    color: var(--ih-text);
+  }
+  .trak-sidebar-label {
+    margin: 1.25rem .75rem .5rem;
+    color: var(--ih-text-muted);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .trak-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    min-height: 2.75rem;
+    padding: .6rem .8rem;
+    border-radius: .8rem;
+    color: var(--ih-text-secondary);
+    font-size: .9rem;
+    font-weight: 600;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .trak-sidebar-link:hover, .trak-sidebar-link.is-active {
+    background: var(--ih-primary-soft);
+    color: var(--ih-primary);
+  }
+  .trak-sidebar-footer {
+    margin-top: auto;
+    padding: 1.5rem .75rem 0;
+    color: var(--ih-text-muted);
+    font-size: .75rem;
+  }
+  .trak-workspace { margin-left: 16rem; min-width: 0; }
+  .trak-workspace > header > div { max-width: none; padding-inline: 2rem; }
+  .trak-workspace > main {
+    max-width: 90rem;
+    padding: 2rem 2rem 3rem;
+  }
+  .trak-workspace .page-content > .mx-auto { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trak-sidebar-link { transition: none; }
+}

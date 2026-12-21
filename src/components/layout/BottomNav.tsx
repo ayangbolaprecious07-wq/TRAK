@@ -1,46 +1,36 @@
-import {
-  BookOpen,
-  CalendarCheck2,
-  CheckSquare,
-  Home,
-  User,
-} from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { Bell, BookOpen, CalendarDays, CheckSquare, Grid2X2, Home, User } from 'lucide-react';
+import { NavLink, useLocation } from 'react-router-dom';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Home', icon: Home },
   { to: '/logbook', label: 'Logbook', icon: BookOpen },
-  { to: '/attendance', label: 'Attendance', icon: CalendarCheck2 },
   { to: '/tasks', label: 'Tasks', icon: CheckSquare },
   { to: '/profile', label: 'Profile', icon: User },
 ] as const;
 
 export function BottomNav() {
+  const { pathname } = useLocation();
+  const activeIndex = NAV_ITEMS.findIndex(({ to }) =>
+    pathname === to || pathname.startsWith(to + '/')
+  );
+
   return (
-    <nav
-      aria-label="Primary navigation"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--ih-border)] bg-[var(--ih-surface)]/95 backdrop-blur pb-safe"
-    >
-      <div className="mx-auto grid max-w-4xl grid-cols-5 px-2 pt-1.5">
+    <nav aria-label="Primary navigation" className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[var(--ih-border)] bg-[var(--ih-surface)]/95 pb-safe backdrop-blur">
+      <div className="relative mx-auto grid max-w-4xl grid-cols-4 pt-2">
+        {activeIndex >= 0 && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[-8px] h-12 w-12 -translate-x-1/2 rounded-full border-4 border-[var(--ih-surface)] bg-[var(--ih-primary)] shadow-md transition-[left] duration-300 ease-out motion-reduce:transition-none"
+            style={{ left: `${((activeIndex + 0.5) / NAV_ITEMS.length) * 100}%` }}
+          />
+        )}
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) =>
-              `flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-colors ${
-                isActive
-                  ? 'text-[var(--ih-primary)]'
-                  : 'text-[var(--ih-text-muted)] hover:text-[var(--ih-text-secondary)]'
-              }`
-            }
-          >
+          <NavLink key={to} to={to} viewTransition className={({ isActive }) =>
+            `relative z-10 flex min-h-[56px] flex-col items-center justify-start gap-1 pb-1 text-[11px] font-semibold transition-colors duration-200 ${isActive ? 'text-[var(--ih-primary)]' : 'text-[var(--ih-text-muted)] hover:text-[var(--ih-text-secondary)]'}`
+          }>
             {({ isActive }) => (
               <>
-                <span
-                  className={`flex h-7 w-11 items-center justify-center rounded-full transition-colors ${
-                    isActive ? 'bg-[var(--ih-primary-soft)]' : ''
-                  }`}
-                >
+                <span className={`flex h-8 w-12 items-center justify-center transition-transform duration-300 motion-reduce:transition-none ${isActive ? '-translate-y-2 text-white' : ''}`}>
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span>{label}</span>
@@ -50,5 +40,40 @@ export function BottomNav() {
         ))}
       </div>
     </nav>
+  );
+}
+
+
+
+export function DesktopSidebar() {
+  const secondary = [
+    { to: '/calendar', label: 'Calendar', icon: CalendarDays },
+    { to: '/notifications', label: 'Notifications', icon: Bell },
+    { to: '/more', label: 'More sections', icon: Grid2X2 },
+  ];
+  return (
+    <aside className="trak-sidebar hidden lg:flex" aria-label="Desktop navigation">
+      <div className="trak-sidebar-brand">
+        <img src="/icons/trak-512.png" alt="" className="h-10 w-10 rounded-xl" />
+        <span>TRAK</span>
+      </div>
+      <p className="trak-sidebar-label">Workspace</p>
+      <nav className="space-y-1" aria-label="Workspace">
+        {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+          <NavLink key={to} to={to} viewTransition className={({ isActive }) => 'trak-sidebar-link' + (isActive ? ' is-active' : '')}>
+            <Icon className="h-5 w-5" aria-hidden="true" />{label}
+          </NavLink>
+        ))}
+      </nav>
+      <p className="trak-sidebar-label">Explore</p>
+      <nav className="space-y-1" aria-label="Explore">
+        {secondary.map(({ to, label, icon: Icon }) => (
+          <NavLink key={to} to={to} viewTransition className={({ isActive }) => 'trak-sidebar-link' + (isActive ? ' is-active' : '')}>
+            <Icon className="h-5 w-5" aria-hidden="true" />{label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="trak-sidebar-footer">Internship workspace</div>
+    </aside>
   );
 }

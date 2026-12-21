@@ -28,7 +28,6 @@ export function TopHeader() {
 
   const pageTitleMap: Record<string, string> = {
     '/logbook': 'Logbook',
-    '/attendance': 'Attendance',
     '/tasks': 'Tasks',
     '/profile': 'Profile',
     '/more': 'More',
@@ -108,4 +107,5 @@ export function TopHeader() {
     </header>
   );
 }
+
 
