@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BrowserRouter } from 'react-router-dom';
 import { ToastProvider } from '@/components/ui/Toast';
+import { StartupScreen } from '@/components/ui/StartupScreen';
 import { AuthProvider } from '@/features/auth/AuthContext';
 import {
   applyThemeToDocument,
@@ -30,7 +31,9 @@ export function App() {
       <ToastProvider>
         <AuthProvider>
           <BrowserRouter>
-            <AppRoutes />
+            <StartupScreen>
+              <AppRoutes />
+            </StartupScreen>
           </BrowserRouter>
         </AuthProvider>
       </ToastProvider>

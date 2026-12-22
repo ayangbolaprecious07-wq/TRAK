@@ -10,7 +10,6 @@ import { CalendarPage } from '@/features/calendar/CalendarPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { LogbookPage } from '@/features/logbook/LogbookPage';
 import { MoreMenuPage } from '@/features/more/MoreMenuPage';
-import { DocumentsPage } from '@/features/more/documents/DocumentsPage';
 import { SupervisorsPage } from '@/features/more/supervisors/SupervisorsPage';
 import { NotificationsPage } from '@/features/notifications/NotificationsPage';
 import { WelcomePage } from '@/features/onboarding/WelcomePage';
@@ -43,7 +42,6 @@ export function AppRoutes() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/more" element={<MoreMenuPage />} />
         <Route path="/supervisors" element={<SupervisorsPage />} />
-        <Route path="/documents" element={<DocumentsPage />} />
         <Route path="/reports" element={<ReportsPage />} />
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/notifications" element={<NotificationsPage />} />
@@ -54,3 +52,4 @@ export function AppRoutes() {
     </Routes>
   );
 }
+

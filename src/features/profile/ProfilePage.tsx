@@ -177,7 +177,7 @@ export function ProfilePage() {
                 More Sections
               </span>
               <span className="text-[11px] text-[var(--ih-text-secondary)]">
-                Supervisors, Documents, Reports, Calendar
+                Supervisors, Reports, Calendar
               </span>
             </div>
           </div>
@@ -331,11 +331,6 @@ export function ProfilePage() {
             connectivity returns.
           </p>
           <p>
-            <strong className="text-[var(--ih-text)]">Documents:</strong> Only
-            PDF and image files (JPG, JPEG, PNG, WebP) up to 10 MB are
-            supported.
-          </p>
-          <p>
             <strong className="text-[var(--ih-text)]">Gemini AI:</strong> AI
             writing tools require an internet connection and never replace your
             review before saving.
@@ -369,5 +364,6 @@ export function ProfilePage() {
     </div>
   );
 }
+
 
 

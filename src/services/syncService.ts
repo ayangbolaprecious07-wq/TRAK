@@ -201,63 +201,92 @@ export async function pullRemoteData(userId: string): Promise<void> {
   if (!isSupabaseConfigured || !navigator.onLine) return;
 
   const supabase = getSupabaseClient();
-  const pendingQueue = await db.sync_queue.where('user_id').equals(userId).toArray();
-  const pendingSet = new Set(
-    pendingQueue.map((q) => `${q.table_name}:${q.record_id}`)
-  );
-  const existingConflicts = await db.sync_conflicts
-    .where('user_id')
-    .equals(userId)
-    .toArray();
-  const conflictSet = new Set(existingConflicts.map((c) => c.id));
+  const batchSize = 200;
 
   for (const tableName of SYNC_TABLES) {
-    const { data, error } = await supabase
-      .from(tableName)
-      .select('*')
-      .eq('user_id', userId);
+    const remoteVersions = new Map<string, number>();
+    let inventoryComplete = true;
 
-    if (error || !data) continue;
+    // Fetch only IDs and versions to identify changed records. Page through
+    // the inventory so the server's row limit cannot truncate reconciliation.
+    for (let offset = 0; ; offset += batchSize) {
+      const { data, error } = await supabase
+        .from(tableName)
+        .select('id,version')
+        .eq('user_id', userId)
+        .order('id')
+        .range(offset, offset + batchSize - 1);
+      if (error || !data) {
+        inventoryComplete = false;
+        break;
+      }
+      const rows = data as Record<string, unknown>[];
+      for (const row of rows) {
+        remoteVersions.set(String(row.id), Number(row.version ?? 0));
+      }
+      if (rows.length < batchSize) break;
+    }
+    if (!inventoryComplete) continue;
 
     const localTable = getDexieTable(tableName);
     const localRows = await localTable.where('user_id').equals(userId).toArray();
-    const remoteMap = new Map<string, Record<string, unknown>>();
+    const localVersions = new Map(localRows.map(row => [String(row.id), Number(row.version ?? 0)]));
+    const changedIds = [...remoteVersions].filter(
+      ([id, version]) => !localVersions.has(id) || version > (localVersions.get(id) ?? 0)
+    ).map(([id]) => id);
 
-    for (const row of data as Record<string, unknown>[]) {
-      const recordId = String(row.id);
-      remoteMap.set(recordId, row);
-
-      const key = `${tableName}:${recordId}`;
-      if (pendingSet.has(key) || conflictSet.has(key)) {
-        continue;
+    let fetchedAll = true;
+    for (let offset = 0; offset < changedIds.length; offset += batchSize) {
+      const ids = changedIds.slice(offset, offset + batchSize);
+      const { data, error } = await supabase
+        .from(tableName)
+        .select('*')
+        .eq('user_id', userId)
+        .in('id', ids);
+      if (error || !data) {
+        fetchedAll = false;
+        break;
       }
-      await localTable.put(row);
+      // Recheck local work after the network request before applying remote rows.
+      await db.transaction('rw', localTable, db.sync_queue, db.sync_conflicts, async () => {
+        const queue = await db.sync_queue.where('user_id').equals(userId).toArray();
+        const conflicts = await db.sync_conflicts.where('user_id').equals(userId).toArray();
+        const protectedIds = new Set([
+          ...queue.filter(q => q.table_name === tableName).map(q => q.record_id),
+          ...conflicts.filter(c => c.table_name === tableName).map(c => c.record_id),
+        ]);
+        for (const row of data as Record<string, unknown>[]) {
+          const id = String(row.id);
+          if (protectedIds.has(id)) continue;
+          const current = await localTable.get(id);
+          if (!current || Number(row.version ?? 0) > Number(current.version ?? 0)) {
+            await localTable.put(row);
+          }
+        }
+      });
     }
+    if (!fetchedAll) continue;
 
-    // Remove records deleted remotely unless they are queued locally
-    for (const localRow of localRows) {
-      const recordId = String(localRow.id);
-      const key = `${tableName}:${recordId}`;
-      if (!remoteMap.has(recordId) && !pendingSet.has(key) && !conflictSet.has(key)) {
-        await localTable.delete(recordId);
-      }
-    }
-  }
-
-  // Pull document metadata (actual binary blobs remain on-demand/offline-cached)
-  const { data: docsData } = await supabase
-    .from('documents')
-    .select('*')
-    .eq('user_id', userId);
-
-  if (docsData) {
-    await db.documents.where('user_id').equals(userId).delete();
-    if (docsData.length > 0) {
-      await db.documents.bulkPut(docsData);
+    const missingIds = localRows.filter(row => !remoteVersions.has(String(row.id))).map(row => String(row.id));
+    for (let offset = 0; offset < missingIds.length; offset += batchSize) {
+      const ids = missingIds.slice(offset, offset + batchSize);
+      // Confirm absence again before removing a local record.
+      const { data, error } = await supabase.from(tableName)
+        .select('id').eq('user_id', userId).in('id', ids);
+      if (error || !data) continue;
+      const present = new Set((data as Record<string, unknown>[]).map(row => String(row.id)));
+      await db.transaction('rw', localTable, db.sync_queue, db.sync_conflicts, async () => {
+        const queue = await db.sync_queue.where('user_id').equals(userId).toArray();
+        const conflicts = await db.sync_conflicts.where('user_id').equals(userId).toArray();
+        const protectedIds = new Set([
+          ...queue.filter(q => q.table_name === tableName).map(q => q.record_id),
+          ...conflicts.filter(c => c.table_name === tableName).map(c => c.record_id),
+        ]);
+        await localTable.bulkDelete(ids.filter(id => !present.has(id) && !protectedIds.has(id)));
+      });
     }
   }
 }
-
 export async function resolveSyncConflict(
   userId: string,
   conflictId: string,

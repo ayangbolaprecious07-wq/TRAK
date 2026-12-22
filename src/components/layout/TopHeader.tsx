@@ -32,7 +32,6 @@ export function TopHeader() {
     '/profile': 'Profile',
     '/more': 'More',
     '/supervisors': 'Supervisors',
-    '/documents': 'Documents',
     '/reports': 'Reports',
     '/calendar': 'Calendar',
     '/notifications': 'Notifications',
@@ -107,5 +106,6 @@ export function TopHeader() {
     </header>
   );
 }
+
 
 

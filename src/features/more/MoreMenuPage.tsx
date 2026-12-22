@@ -2,7 +2,6 @@ import {
   Calendar,
   ChevronRight,
   FileBarChart2,
-  FolderOpen,
   Sparkles,
   Users,
 } from 'lucide-react';
@@ -15,12 +14,6 @@ const MORE_ITEMS = [
     title: 'Supervisors',
     subtitle: 'Industrial and school supervisor contacts',
     icon: Users,
-  },
-  {
-    to: '/documents',
-    title: 'Documents & Resources',
-    subtitle: 'Letters, SIWES PDFs, and image uploads',
-    icon: FolderOpen,
   },
   {
     to: '/reports',
@@ -46,7 +39,7 @@ export function MoreMenuPage() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-[var(--ih-text-secondary)]">
-        Your supervisors, documents, reports, calendar, and writing tools.
+        Your supervisors, reports, calendar, and writing tools.
       </p>
 
       <div className="space-y-3">
