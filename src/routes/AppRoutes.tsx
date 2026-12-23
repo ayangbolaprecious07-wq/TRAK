@@ -1,6 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
-import { AiAssistantPage } from '@/features/ai-assistant/AiAssistantPage';
 import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { ProtectedRoute } from '@/features/auth/ProtectedRoute';
@@ -13,6 +12,7 @@ import { MoreMenuPage } from '@/features/more/MoreMenuPage';
 import { SupervisorsPage } from '@/features/more/supervisors/SupervisorsPage';
 import { NotificationsPage } from '@/features/notifications/NotificationsPage';
 import { WelcomePage } from '@/features/onboarding/WelcomePage';
+import { PrivacyPage } from '@/features/privacy/PrivacyPage';
 import { ProfilePage } from '@/features/profile/ProfilePage';
 import { ReportsPage } from '@/features/reports/ReportsPage';
 import { TasksPage } from '@/features/tasks/TasksPage';
@@ -22,6 +22,7 @@ export function AppRoutes() {
     <Routes>
       {/* Public Onboarding & Auth Routes */}
       <Route path="/" element={<WelcomePage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/signup" element={<SignUpPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -45,11 +46,11 @@ export function AppRoutes() {
         <Route path="/reports" element={<ReportsPage />} />
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/notifications" element={<NotificationsPage />} />
-        <Route path="/ai-assistant" element={<AiAssistantPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
+
 

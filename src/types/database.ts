@@ -45,7 +45,6 @@ export interface LogbookEntryRecord extends BaseOwnedRecord {
   title: string;
   description: string;
   hours_spent: number | null;
-  ai_assisted: boolean;
 }
 
 export interface AttendanceRecord extends BaseOwnedRecord {
@@ -72,7 +71,6 @@ export interface ReportRecord extends BaseOwnedRecord {
   period_end: string | null; // YYYY-MM-DD
   content: string;
   status: ReportStatus;
-  ai_assisted: boolean;
 }
 
 export interface DocumentRecord extends BaseOwnedRecord {

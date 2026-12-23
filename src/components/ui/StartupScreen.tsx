@@ -7,7 +7,7 @@ export function StartupScreen({ children }: { children: ReactNode }) {
   const [introFinished, setIntroFinished] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntroFinished(true), 1400);
+    const timer = window.setTimeout(() => setIntroFinished(true), 2400);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -15,9 +15,17 @@ export function StartupScreen({ children }: { children: ReactNode }) {
 
   return (
     <div className="trak-startup" role="status" aria-label="Loading TRAK">
-      <div className="trak-startup-brand" aria-hidden="true">
-        <img className="trak-startup-mark" src="/icons/trak-mark.png" alt="" />
-        <span className="trak-startup-name">TRAK</span>
+      <div className="trak-startup-content">
+        <div className="trak-startup-brand" aria-hidden="true">
+          <img className="trak-startup-mark" src="/icons/trak-mark.png" alt="" />
+          <span className="trak-startup-name">TRAK</span>
+        </div>
+        {loading && (
+          <div className="trak-startup-loading">
+            <span className="trak-startup-spinner" aria-hidden="true" />
+            <span>Loading your workspace...</span>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,14 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Sparkles } from 'lucide-react';
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Input, Select, Textarea } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
 import { useAuth } from '@/features/auth/AuthContext';
-import { useNetworkStatus } from '@/hooks/useNetworkStatus';
 import { saveReport } from '@/services/dataService';
-import { invokeGeminiAssistant } from '@/services/geminiService';
 import type {
   InternshipInformationRecord,
   LogbookEntryRecord,
@@ -40,7 +36,6 @@ export function ReportBuilderModal({
 }: ReportBuilderModalProps) {
   const { user, profile } = useAuth();
   const { showToast } = useToast();
-  const isOnline = useNetworkStatus();
 
   const [reportType, setReportType] = useState<ReportType>('weekly');
   const [selectedWeek, setSelectedWeek] = useState<number>(1);
@@ -50,9 +45,7 @@ export function ReportBuilderModal({
   const [periodLabel, setPeriodLabel] = useState('');
   const [content, setContent] = useState('');
   const [status, setStatus] = useState<ReportStatus>('draft');
-  const [aiAssisted, setAiAssisted] = useState(false);
   const [missingNotices, setMissingNotices] = useState<string[]>([]);
-  const [generating, setGenerating] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const monthKeys = useMemo(
@@ -77,7 +70,6 @@ export function ReportBuilderModal({
       setPeriodLabel(editingReport.period_label);
       setContent(editingReport.content);
       setStatus(editingReport.status);
-      setAiAssisted(editingReport.ai_assisted);
       return;
     }
 
@@ -89,7 +81,6 @@ export function ReportBuilderModal({
     setPeriodLabel('');
     setContent('');
     setStatus('draft');
-    setAiAssisted(false);
   }, [open, editingReport, monthKeys]);
 
   const assembleManualDraft = () => {
@@ -133,7 +124,6 @@ export function ReportBuilderModal({
         '[Summarize weekly progress based on your completed work]',
       ].join('\n');
       setContent(body);
-      setAiAssisted(false);
       setMissingNotices(notices);
       return;
     }
@@ -165,7 +155,6 @@ export function ReportBuilderModal({
           additionalContext.trim() || '[Add monthly reflections and skills developed]',
         ].join('\n')
       );
-      setAiAssisted(false);
       setMissingNotices(notices);
       return;
     }
@@ -203,87 +192,7 @@ export function ReportBuilderModal({
         '[Document challenges encountered, solutions applied, and recommendations]',
       ].join('\n')
     );
-    setAiAssisted(false);
     setMissingNotices(notices);
-  };
-
-  const handleGenerateWithGemini = async () => {
-    if (!isOnline) {
-      showToast(
-        'Gemini AI requires an internet connection. Use "Build from Records" offline.',
-        'error'
-      );
-      return;
-    }
-
-    let targetEntries: LogbookEntryRecord[] = entries;
-    let nextTitle = title;
-    let nextPeriod = periodLabel;
-
-    if (reportType === 'weekly') {
-      const range = getWeekDateRange(internship?.start_date, selectedWeek);
-      targetEntries = entries.filter(
-        (e) => e.entry_date >= range.monday && e.entry_date <= range.friday
-      );
-      nextTitle = nextTitle || `Weekly Report — Week ${selectedWeek}`;
-      nextPeriod =
-        nextPeriod ||
-        `Week ${selectedWeek} (${formatDisplayDate(range.monday)} – ${formatDisplayDate(range.friday)})`;
-    } else if (reportType === 'monthly') {
-      const targetMonth = selectedMonth || monthKeys[0] || '';
-      targetEntries = entries.filter((e) => e.entry_date.startsWith(targetMonth));
-      const monthText = targetMonth ? formatMonthLabel(targetMonth) : 'Selected Month';
-      nextTitle = nextTitle || `Monthly Report — ${monthText}`;
-      nextPeriod = nextPeriod || monthText;
-    } else {
-      nextTitle = nextTitle || 'Final Internship Report';
-      nextPeriod =
-        nextPeriod ||
-        (internship
-          ? `${formatDisplayDate(internship.start_date)} – ${formatDisplayDate(internship.end_date)}`
-          : 'Full Internship Period');
-    }
-
-    if (targetEntries.length === 0) {
-      showToast(
-        'No saved logbook entries found for that period. Record entries first so Gemini never fabricates experiences.',
-        'error'
-      );
-      return;
-    }
-
-    setGenerating(true);
-    try {
-      const operation =
-        reportType === 'weekly'
-          ? 'generate_weekly_report'
-          : reportType === 'monthly'
-            ? 'generate_monthly_report'
-            : 'generate_final_report';
-
-      const response = await invokeGeminiAssistant({
-        operation,
-        weekNumber: reportType === 'weekly' ? selectedWeek : undefined,
-        monthKey:
-          reportType === 'monthly' ? selectedMonth || monthKeys[0] : undefined,
-        additionalContext: additionalContext.trim() || undefined,
-        entryIds: targetEntries.map((e) => e.id),
-      });
-
-      setTitle(nextTitle);
-      setPeriodLabel(nextPeriod);
-      setContent(response.content);
-      setAiAssisted(true);
-      setMissingNotices(response.missingInfoNotices ?? []);
-      showToast('Draft generated! Review and edit before saving.', 'success');
-    } catch (err) {
-      showToast(
-        err instanceof Error ? err.message : 'Gemini report generation failed.',
-        'error'
-      );
-    } finally {
-      setGenerating(false);
-    }
   };
 
   const handleSave = async () => {
@@ -305,7 +214,6 @@ export function ReportBuilderModal({
         period_label: periodLabel,
         content,
         status,
-        ai_assisted: aiAssisted,
       });
       showToast('Report saved.', 'success');
       onClose();
@@ -389,22 +297,7 @@ export function ReportBuilderModal({
               >
                 Build from Records
               </Button>
-              <Button
-                size="sm"
-                loading={generating}
-                disabled={!isOnline}
-                leftIcon={<Sparkles className="h-3.5 w-3.5" />}
-                onClick={() => void handleGenerateWithGemini()}
-              >
-                Generate Draft with Gemini AI
-              </Button>
             </div>
-            {!isOnline && (
-              <p className="text-[11px] text-[var(--ih-text-muted)]">
-                Offline: Gemini AI generation is unavailable, but you can build
-                from local records and edit drafts offline.
-              </p>
-            )}
           </div>
         )}
 
@@ -437,12 +330,6 @@ export function ReportBuilderModal({
             <span className="text-xs font-semibold text-[var(--ih-text-secondary)]">
               Report Content (Editable Draft)
             </span>
-            {aiAssisted && (
-              <Badge variant="primary">
-                <Sparkles className="h-3 w-3" />
-                AI-Assisted Draft
-              </Badge>
-            )}
           </div>
           <Textarea
             label=""

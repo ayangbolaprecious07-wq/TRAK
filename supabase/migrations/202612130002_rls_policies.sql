@@ -9,7 +9,6 @@ ALTER TABLE public.reports ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.documents ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.user_preferences ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.ai_usage_logs ENABLE ROW LEVEL SECURITY;
 
 -- Strict ownership policies for each table
 CREATE POLICY "profiles_owner_all" ON public.profiles
@@ -42,8 +41,3 @@ CREATE POLICY "notifications_owner_all" ON public.notifications
 CREATE POLICY "preferences_owner_all" ON public.user_preferences
   FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
 
-CREATE POLICY "ai_usage_owner_select" ON public.ai_usage_logs
-  FOR SELECT USING (auth.uid() = user_id);
-
-CREATE POLICY "ai_usage_owner_insert" ON public.ai_usage_logs
-  FOR INSERT WITH CHECK (auth.uid() = user_id);

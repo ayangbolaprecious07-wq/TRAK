@@ -26,7 +26,8 @@ import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useTheme } from '@/hooks/useTheme';
-import { db } from '@/lib/dexie';
+import { db, clearUserLocalData } from '@/lib/dexie';
+import { getSupabaseClient } from '@/lib/supabase';
 import { saveUserPreferences, upsertProfile } from '@/services/dataService';
 import { getInitials } from '@/utils/sanitize';
 import { profileSchema } from '@/utils/validation';
@@ -61,6 +62,7 @@ export function ProfilePage() {
   const [helpOpen, setHelpOpen] = useState(false);
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const {
     register,
@@ -98,6 +100,68 @@ export function ProfilePage() {
       await saveUserPreferences(user.id, { theme: nextTheme });
     }
   };
+  const handleDeleteAccount = async () => {
+  if (!user || isDeleting) return;
+
+  setIsDeleting(true);
+
+  try {
+    // Call the Supabase Edge Function
+    const supabase = getSupabaseClient();
+
+    const { data, error } = await supabase.functions.invoke(
+      'delete-account'
+    );
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data?.success) {
+      throw new Error(
+        data?.error || 'Account deletion failed.'
+      );
+    }
+
+    // Clear this user's local TRAK data
+    try {
+      await clearUserLocalData(user.id);
+    } catch (cleanupError) {
+      console.error('Local data cleanup failed:', cleanupError);
+    }
+
+    // Sign out and clear the local session
+    try {
+      await signOut();
+    } catch (signOutError) {
+      console.error('Sign-out cleanup:', signOutError);
+
+      // Ensure the local Supabase session is cleared
+      await supabase.auth.signOut({ scope: 'local' });
+    }
+
+    setDeleteConfirmOpen(false);
+
+    showToast(
+      'Your account has been permanently deleted.',
+      'success'
+    );
+
+    navigate('/login', { replace: true });
+
+  } catch (error) {
+    console.error('Account deletion failed:', error);
+
+    showToast(
+      error instanceof Error
+        ? error.message
+        : 'Unable to delete your account. Please try again.',
+      'info'
+    );
+  } finally {
+    setIsDeleting(false);
+  }
+};
 
   const initials = getInitials(profile?.full_name) || 'IH';
 
@@ -330,25 +394,22 @@ export function ProfilePage() {
             report drafts work offline and synchronize automatically once
             connectivity returns.
           </p>
-          <p>
-            <strong className="text-[var(--ih-text)]">Gemini AI:</strong> AI
-            writing tools require an internet connection and never replace your
-            review before saving.
-          </p>
         </div>
       </Modal>
 
-      <ConfirmDialog
-        open={deleteConfirmOpen}
-        title="Delete Account"
-        description="Deleting your account will permanently remove your profile and internship data. This cannot be undone."
-        confirmLabel="Delete Account"
-        onClose={() => setDeleteConfirmOpen(false)}
-        onConfirm={() => {
-          setDeleteConfirmOpen(false);
-          showToast('Account deletion is not available yet.', 'info');
-        }}
-      />
+     <ConfirmDialog
+  open={deleteConfirmOpen}
+  title="Delete Account"
+  description="Deleting your account will permanently remove your profile and internship data. This action is irreversible and cannot be undone."
+  confirmLabel={isDeleting ? "Deleting..." : "Delete Account"}
+  loading={isDeleting}
+  onClose={() => {
+    if (!isDeleting) {
+      setDeleteConfirmOpen(false);
+    }
+  }}
+  onConfirm={handleDeleteAccount}
+/>
       <ConfirmDialog
         open={logoutConfirmOpen}
         title="Sign Out"

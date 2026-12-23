@@ -4,7 +4,6 @@ import {
   FileBarChart2,
   Pencil,
   Plus,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -133,12 +132,6 @@ export function ReportsPage() {
                     >
                       {report.status === 'ready' ? 'Ready' : 'Draft'}
                     </Badge>
-                    {report.ai_assisted && (
-                      <Badge variant="primary">
-                        <Sparkles className="h-3 w-3" />
-                        AI-Assisted
-                      </Badge>
-                    )}
                   </div>
                   <p className="mt-1 text-xs text-[var(--ih-text-secondary)]">
                     {report.period_label} • Updated{' '}

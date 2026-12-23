@@ -35,7 +35,6 @@ export function TopHeader() {
     '/reports': 'Reports',
     '/calendar': 'Calendar',
     '/notifications': 'Notifications',
-    '/ai-assistant': 'Gemini AI Studio',
   };
 
   const title = pageTitleMap[location.pathname] ?? 'TRAK';

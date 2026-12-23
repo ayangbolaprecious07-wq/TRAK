@@ -66,7 +66,6 @@ CREATE TABLE public.logbook_entries (
   title TEXT NOT NULL CHECK (char_length(trim(title)) >= 3),
   description TEXT NOT NULL CHECK (char_length(trim(description)) >= 10),
   hours_spent NUMERIC(4,1) CHECK (hours_spent IS NULL OR (hours_spent >= 0.5 AND hours_spent <= 24)),
-  ai_assisted BOOLEAN NOT NULL DEFAULT FALSE,
   version INTEGER NOT NULL DEFAULT 1 CHECK (version >= 1),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -116,7 +115,6 @@ CREATE TABLE public.reports (
   period_end DATE,
   content TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'ready')),
-  ai_assisted BOOLEAN NOT NULL DEFAULT FALSE,
   version INTEGER NOT NULL DEFAULT 1 CHECK (version >= 1),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -168,16 +166,6 @@ CREATE TABLE public.user_preferences (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-
--- 11. AI Usage Logs (Server-side rate limiting & audit trail)
-CREATE TABLE public.ai_usage_logs (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  operation TEXT NOT NULL,
-  model TEXT NOT NULL,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE INDEX idx_ai_usage_user_time ON public.ai_usage_logs(user_id, created_at DESC);
 
 -- Attach updated_at triggers
 CREATE TRIGGER trg_profiles_updated_at BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();

@@ -59,39 +59,6 @@ export interface CachedDocumentBlob {
 
 export type SyncStatusState = 'idle' | 'syncing' | 'error' | 'conflict' | 'offline';
 
-export type GeminiOperation =
-  | 'improve_logbook'
-  | 'generate_weekly_report'
-  | 'generate_monthly_report'
-  | 'generate_final_report'
-  | 'grammar_improve'
-  | 'explain_technical';
-
-export type GrammarMode =
-  | 'correct_grammar'
-  | 'improve_clarity'
-  | 'professional_tone'
-  | 'simplify_technical'
-  | 'expand_description';
-
-export interface GeminiRequestPayload {
-  operation: GeminiOperation;
-  inputText?: string;
-  grammarMode?: GrammarMode;
-  weekNumber?: number;
-  monthKey?: string; // YYYY-MM
-  additionalContext?: string;
-  entryIds?: string[];
-}
-
-export interface GeminiResponsePayload {
-  content: string;
-  model: string;
-  aiAssisted: true;
-  missingInfoNotices?: string[];
-  disclaimer: string;
-}
-
 export interface TRAKBackupBundle {
   schemaVersion: 1;
   exportedAt: string;

@@ -2,7 +2,6 @@ import {
   Calendar,
   ChevronRight,
   FileBarChart2,
-  Sparkles,
   Users,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -27,19 +26,13 @@ const MORE_ITEMS = [
     subtitle: 'Monthly view of logbook, attendance, and tasks',
     icon: Calendar,
   },
-  {
-    to: '/ai-assistant',
-    title: 'Gemini AI Studio',
-    subtitle: 'Grammar improvement & technical writing assistance',
-    icon: Sparkles,
-  },
 ] as const;
 
 export function MoreMenuPage() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-[var(--ih-text-secondary)]">
-        Your supervisors, reports, calendar, and writing tools.
+        Your supervisors, reports, and calendar.
       </p>
 
       <div className="space-y-3">

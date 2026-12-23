@@ -1,6 +1,6 @@
 # TRAK — Your Complete Internship Companion
 
-TRAK is a production-oriented, offline-first Progressive Web Application (PWA) for SIWES and internship students, built with React, TypeScript, Tailwind CSS v4, Vite, Supabase, Dexie.js, Workbox, jsPDF, and Google Gemini AI.
+TRAK is a production-oriented, offline-first Progressive Web Application (PWA) for SIWES and internship students, built with React, TypeScript, Tailwind CSS v4, Vite, Supabase, Dexie.js, Workbox, jsPDF.
 
 ---
 
@@ -27,7 +27,6 @@ All student-owned tables reference `auth.users(id) ON DELETE CASCADE`:
 - `documents` (1:N with `auth.users`, PDF and image MIME types only)
 - `notifications` (1:N with `auth.users`)
 - `user_preferences` (1:1 with `auth.users`)
-- `ai_usage_logs` (1:N with `auth.users`, Edge Function rate-limit audit log)
 
 ---
 
@@ -35,7 +34,7 @@ All student-owned tables reference `auth.users(id) ON DELETE CASCADE`:
 
 1. **Node.js `>= 20.19.0`** and npm.
 2. **Supabase CLI** (`npm install -g supabase` or `npx supabase`).
-3. **A Supabase Project** and a **Google Gemini API Key**.
+3. **A Supabase Project**.
 
 ```bash
 git clone <your-repo-url> trak

@@ -18,5 +18,3 @@ additional_redirect_urls = ["http://localhost:5173/login", "http://localhost:517
 jwt_expiry = 3600
 enable_signup = true
 
-[functions.gemini-assistant]
-verify_jwt = true

@@ -18,9 +18,9 @@ export default defineConfig({
         name: 'TRAK — Your Complete Internship Companion',
         short_name: 'TRAK',
         description:
-          'Centralized offline-first PWA for SIWES and internship students to manage logbooks, attendance, tasks, supervisors, documents, and AI-assisted reports.',
+          'Centralized offline-first PWA for SIWES and internship students to manage logbooks, attendance, tasks, supervisors, and reports.',
         theme_color: '#163F9E',
-        background_color: '#F5F7FC',
+        background_color: '#103a9b',
         display: 'standalone',
         orientation: 'portrait-primary',
         scope: '/',
@@ -76,5 +76,6 @@ export default defineConfig({
     include: ['src/tests/**/*.test.ts'],
   },
 });
+
 
 

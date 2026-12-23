@@ -18,7 +18,7 @@
   width: clamp(56px, 15vw, 96px);
   height: auto;
   filter: brightness(0) invert(1);
-  animation: trak-mark-in 700ms cubic-bezier(.2,.8,.2,1) both;
+  animation: trak-mark-in 1050ms cubic-bezier(.2,.8,.2,1) both;
 }
 
 .trak-startup-name {
@@ -27,7 +27,7 @@
   font-weight: 800;
   letter-spacing: -.055em;
   line-height: 1;
-  animation: trak-name-in 650ms cubic-bezier(.2,.8,.2,1) 350ms both;
+  animation: trak-name-in 900ms cubic-bezier(.2,.8,.2,1) 550ms both;
 }
 
 @keyframes trak-mark-in {
@@ -42,4 +42,46 @@
 
 @media (prefers-reduced-motion: reduce) {
   .trak-startup-mark, .trak-startup-name { animation: none; }
+}
+
+.trak-startup-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trak-startup-loading {
+  position: absolute;
+  top: calc(100% + 24px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, .86);
+  font-size: 13px;
+  font-weight: 500;
+  animation: trak-loading-in 350ms ease 1500ms both;
+}
+
+.trak-startup-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, .3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: trak-spin 850ms linear infinite;
+}
+
+@keyframes trak-loading-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes trak-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trak-startup-loading, .trak-startup-spinner { animation: none; }
 }

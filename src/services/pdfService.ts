@@ -90,19 +90,6 @@ export function exportReportToPdf(params: {
 
   y += 16;
 
-  if (report.ai_assisted) {
-    ensureSpace(26);
-    doc.setFont('helvetica', 'italic');
-    doc.setFontSize(9);
-    doc.setTextColor(91, 107, 140);
-    doc.text(
-      'Note: Portions of this report were drafted with Gemini AI assistance and reviewed by the student.',
-      margin,
-      y
-    );
-    y += 18;
-  }
-
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(11);
   doc.setTextColor(15, 29, 59);

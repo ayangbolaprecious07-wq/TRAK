@@ -155,8 +155,17 @@ export async function processSyncQueue(
         ? Number((remoteRow as Record<string, unknown>).version ?? 1) + 1
         : Math.max(1, Number(item.payload.version ?? 1));
 
+      // Older offline queues may contain fields no longer stored by these tables.
+      const allowedFields = item.table_name === 'logbook_entries'
+        ? new Set(['id', 'user_id', 'entry_date', 'week_number', 'title', 'description', 'hours_spent', 'created_at', 'updated_at', 'version'])
+        : item.table_name === 'reports'
+          ? new Set(['id', 'user_id', 'report_type', 'title', 'period_label', 'period_start', 'period_end', 'content', 'status', 'created_at', 'updated_at', 'version'])
+          : null;
+      const payload = allowedFields
+        ? Object.fromEntries(Object.entries(item.payload).filter(([key]) => allowedFields.has(key)))
+        : item.payload;
       const recordToSave = {
-        ...item.payload,
+        ...payload,
         user_id: userId,
         version: nextVersion,
         updated_at: new Date().toISOString(),

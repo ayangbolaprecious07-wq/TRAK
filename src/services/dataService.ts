@@ -127,7 +127,6 @@ export async function saveLogbookEntry(
     title: string;
     description: string;
     hours_spent?: number | null;
-    ai_assisted?: boolean;
   }
 ): Promise<LogbookEntryRecord> {
   // Prevent accidental duplicate logbook records for the same date unless editing that exact record
@@ -154,7 +153,6 @@ export async function saveLogbookEntry(
     title: sanitizeText(input.title),
     description: sanitizeText(input.description),
     hours_spent: input.hours_spent ?? null,
-    ai_assisted: input.ai_assisted ?? existing?.ai_assisted ?? false,
     created_at: existing?.created_at ?? now,
     updated_at: now,
     version: baseVersion + 1,
@@ -346,7 +344,6 @@ export async function saveReport(
     period_end?: string | null;
     content: string;
     status: ReportStatus;
-    ai_assisted?: boolean;
   }
 ): Promise<ReportRecord> {
   const existing = input.id ? await db.reports.get(input.id) : undefined;
@@ -363,7 +360,6 @@ export async function saveReport(
     period_end: sanitizeNullableText(input.period_end),
     content: sanitizeText(input.content),
     status: input.status,
-    ai_assisted: input.ai_assisted ?? existing?.ai_assisted ?? false,
     created_at: existing?.created_at ?? now,
     updated_at: now,
     version: baseVersion + 1,

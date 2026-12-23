@@ -110,6 +110,9 @@ export function SignUpPage() {
             </div>
           )}
 
+          <p className="mb-4 text-xs leading-relaxed text-[var(--ih-text-secondary)]">
+            Read the <Link to="/privacy" className="font-semibold text-[var(--ih-primary)] underline">TRAK Privacy Notice</Link> to learn how your information is used.
+          </p>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
             <Input
               label="Full Name"
@@ -180,6 +183,7 @@ export function SignUpPage() {
     </div>
   );
 }
+
 
 
 

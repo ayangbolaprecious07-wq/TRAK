@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Circle,
   FileText,
-  Sparkles,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -273,8 +272,8 @@ export function DashboardPage() {
         </Link>
       </div>
 
-      {/* Quick shortcut bar for Calendar & Gemini AI Studio */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {/* Calendar shortcut */}
+      <div className="grid grid-cols-1 gap-3">
         <Link to="/calendar" className="block">
           <Card className="flex items-center justify-between gap-3 py-3.5 hover:border-[var(--ih-primary)]">
             <div className="flex items-center gap-3">
@@ -294,24 +293,6 @@ export function DashboardPage() {
           </Card>
         </Link>
 
-        <Link to="/ai-assistant" className="block">
-          <Card className="flex items-center justify-between gap-3 py-3.5 hover:border-[var(--ih-primary)]">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--ih-primary-soft)] text-[var(--ih-primary)]">
-                <Sparkles className="h-4 w-4" />
-              </span>
-              <div>
-                <p className="text-sm font-bold text-[var(--ih-text)]">
-                  Gemini AI Writing Studio
-                </p>
-                <p className="text-xs text-[var(--ih-text-secondary)]">
-                  Polish grammar or ask technical questions
-                </p>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 text-[var(--ih-text-muted)]" />
-          </Card>
-        </Link>
       </div>
 
       {/* Today's Activities */}
