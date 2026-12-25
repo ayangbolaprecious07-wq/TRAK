@@ -92,6 +92,21 @@ export async function processSyncQueue(
   }
 
   const supabase = getSupabaseClient();
+  // Routine notifications can be merged without asking the student.
+  const notificationConflicts = await db.sync_conflicts.where('user_id').equals(userId)
+    .filter(c => c.table_name === 'notifications').toArray();
+  for (const conflict of notificationConflicts) {
+    const remote = conflict.remote_record;
+    const merged = {
+      ...remote,
+      is_read: Boolean(remote.is_read || conflict.local_record.is_read),
+    };
+    await enqueueSyncOperation({
+      userId, tableName: 'notifications', recordId: conflict.record_id,
+      operation: 'upsert', payload: merged, baseVersion: Number(remote.version ?? 0),
+    });
+    await db.sync_conflicts.delete(conflict.id);
+  }
   const now = Date.now();
   const queued = await db.sync_queue
     .where('user_id')
@@ -135,7 +150,17 @@ export async function processSyncQueue(
 
       if (fetchError) throw fetchError;
 
-      if (hasVersionConflict(item.base_version, remoteRow)) {
+      if (item.table_name === 'notifications' && remoteRow && !Array.isArray(remoteRow)) {
+        // Notification content is generated. Preserve the cloud copy and merge read state.
+        const remote = remoteRow as Record<string, unknown>;
+        if (remote.is_read || !item.payload.is_read) {
+          await db.notifications.put(remote as unknown as import('@/types/database').NotificationRecord);
+          await db.sync_queue.delete(item.id);
+          synced += 1;
+          continue;
+        }
+        item.payload = { ...remote, is_read: true };
+      } else if (hasVersionConflict(item.base_version, remoteRow)) {
         const conflict: SyncConflictItem = {
           id: `${item.table_name}:${item.record_id}`,
           user_id: userId,

@@ -60,14 +60,16 @@ export async function evaluateAppNotifications(params: {
     category: 'task' | 'attendance' | 'milestone',
     relatedEntityId: string | null = null
   ) => {
-    if (existingKeys.has(deterministicId)) return;
+    const scopedId = userId + ':' + deterministicId;
+    if (existingKeys.has(scopedId) || existingKeys.has(deterministicId)) return;
     await createNotification(userId, {
-      id: deterministicId,
+      id: scopedId,
       title,
       message,
       category,
       related_entity_id: relatedEntityId,
     });
+    existingKeys.add(scopedId);
     if (preferences?.browser_notifications_enabled) {
       sendBrowserAlert(title, message);
     }
